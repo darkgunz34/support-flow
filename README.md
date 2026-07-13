@@ -78,7 +78,7 @@ Endpoints : `GET /health`, `GET /tickets` (paginé, `?status=`/`?priority=`/`?pa
 - `docs/` — conventions, runbook, glossaire : **la vérité métier**.
 - `test/` — couverture partielle (volontairement).
 - `mcp/jira-sim.ts` — backlog Jira simulé (SUP-1 à SUP-50), serveur MCP TypeScript.
-- `.claude/skills/` — le corrigé de TP1, déjà en place (point de départ commun du TP2).
+- `.claude/skills/` + `.claude/agents/` — le corrigé de TP1 (skills + agent `security-auditor`), déjà en place : point de départ commun du TP2.
 
 > Deux bugs bien réels dorment dans le code (`SUP-42`, `SUP-17`). Ils ne se
 > corrigent qu'avec la doc en main — c'est tout l'enjeu de la journée.
