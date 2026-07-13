@@ -49,11 +49,52 @@ lieu de 72 h) si tu veux teaser l'après-midi.
 
 ---
 
-# Bloc 1 — Skills en invocation manuelle
+# Bloc 1 — Skills
 
-Progression pédagogique : on commence par des skills que **l'humain décide**
-d'invoquer (`disable-model-invocation: true`). La décision automatique via la
-`description` arrive au bloc suivant (`api-conventions`, `check-conventions`).
+Ordre des démos (celui des slides) : d'abord un skill à **déclenchement
+automatique** (`api-conventions`, démo 2) pour montrer que la `description`
+suffit à charger le bon savoir-faire ; puis des skills à **invocation manuelle**
+(`disable-model-invocation: true` — démos 4, 5, 6) pour les actions que
+l'humain doit décider ou les procédures outillées.
+
+---
+
+## Démo 2 · `api-conventions` — le skill qui se déclenche seul
+
+### 🎯 Objectif pédagogique
+Montrer le **skill minimal viable** (10 lignes) et surtout le rôle de la
+`description` : c'est elle, et elle seule, qui décide du chargement automatique.
+« Conventions de l'équipe » ne déclenche rien ; « à utiliser pour tout ajout
+d'endpoint dans src/ » déclenche.
+
+### 💬 Prompt exact
+Rejouer la demande nue de la démo 1, **sans rien coller ni slasher** :
+```
+Ajoute un endpoint GET /customers qui liste les clients
+```
+→ le skill `api-conventions` se charge **tout seul**, les conventions sont
+respectées. (Vérifié en session réelle : le modèle charge `api-conventions`
+seul, pas `new-endpoint` qui est manuel, ni `check-conventions` réservé à l'audit.)
+
+### 📄 Fichier
+`.claude/skills/api-conventions/SKILL.md` — points à commenter :
+- **pas** de `disable-model-invocation` → le skill est candidat au déclenchement auto ;
+- la `description` nomme le QUOI + le QUAND avec les mots d'un dev (« ajout ou
+  modification d'endpoint ») ;
+- 10 lignes de corps : les 5 règles + un renvoi à `docs/conventions-api.md`.
+
+### 👀 À montrer
+- **Live reload** : créer/modifier le `SKILL.md` est pris en compte sans
+  redémarrer la session (sauf 1re création du dossier `.claude/skills/`).
+- Le déclenchement : le modèle applique l'enveloppe, la pagination, etc. sans
+  qu'on ait cité la moindre convention.
+- **Contre-épreuve « ne se déclenche pas à tort »** : une question hors sujet
+  (« à quoi sert le README ? ») ne charge aucun skill. (Vérifié en session réelle.)
+
+### ✅ Recette
+- Demande d'endpoint en langage naturel → conventions respectées **et**
+  `api-conventions` chargé (le modèle peut le confirmer si on le lui demande).
+- Demande hors sujet → skill **non** chargé.
 
 ---
 
@@ -183,6 +224,50 @@ Contre-épreuve de la borne :
 
 ---
 
+## Démo 6 · `check-conventions` — le skill outillé de bout en bout
+
+### 🎯 Objectif pédagogique
+Un skill n'est pas qu'un fichier : c'est un **dossier** qui peut embarquer un
+script exécutable et une doc chargée à la demande. Montrer la **division du
+travail** : le script fait la détection **déterministe** (fiable, testable,
+quasi gratuite en tokens — seule sa sortie entre en contexte), le modèle fait
+le **jugement contextuel** et le correctif. C'est la structure à reproduire au TP1.
+
+### 💬 Prompt exact
+Introduire d'abord une violation (endpoint sans enveloppe), p. ex. un
+`src/tickets/stats.controller.ts` dont le handler renvoie `{ open: number }`
+au lieu de `Envelope<...>`. Puis :
+```
+/check-conventions
+```
+
+### 📄 Dossier
+`.claude/skills/check-conventions/` :
+- `SKILL.md` — lance `node ${CLAUDE_SKILL_DIR}/scripts/check.mjs src`, puis
+  demande au modèle de lire chaque violation et proposer le correctif minimal ;
+  `allowed-tools: Bash(node:*), Read`.
+- `scripts/check.mjs` — détecteur **Node pur, zéro dépendance** : tout handler
+  de route doit déclarer un retour `Envelope<...>`. Sortie `fichier:ligne | règle | détail`,
+  code de sortie 1 s'il y a des violations.
+- `reference.md` — détail des règles + ce que le **modèle** doit vérifier en plus
+  (pagination, erreurs, tests) ; chargé seulement si besoin (niveau 3).
+- `examples/endpoint.controller.ts` — le format conforme attendu.
+
+### 👀 À montrer
+- `${CLAUDE_SKILL_DIR}` : le skill trouve son propre script où qu'il soit installé.
+- Le **script tourne en premier**, sa sortie est exploitée par le modèle.
+- La détection ne dépend plus de « l'humeur » du modèle : elle est déterministe.
+  (Vérifié en session réelle : violation à `stats.controller.ts:6` détectée,
+  table récap produite, les contrôleurs conformes non signalés.)
+
+### ✅ Recette
+- Substrat sain → `node scripts/check.mjs src` renvoie « aucune violation » (exit 0).
+- Endpoint sans enveloppe → 1 violation pointée `fichier:ligne`, le modèle
+  explique et propose le correctif, table `contrôleur:ligne | règle | correctif`.
+- `npm test` reste vert après le correctif.
+
+---
+
 ## TP1 · Exercice 1 — `/changelog` (corrigé)
 
 ### 🎯 Objectif pédagogique
@@ -216,12 +301,13 @@ fichier, sections Ajouté/Modifié/Corrigé, sans hash ni jargon git.
 ## Enchaînement conseillé (fil de la matinée)
 
 1. Conversation neuve, prompt nu `Ajoute un endpoint GET /agents` → constat : conventions ignorées (démo 1).
-2. `/new-endpoint GET /agents …` → tout est conforme (démo 4). Ne pas commiter tout de suite.
-3. `/pr-summary` sur ce diff en attente (démo 5).
-4. `/commit` puis contre-épreuve `et pousse sur origin` (slide 1.6).
-5. L'après-midi, TP1 : les binômes construisent `/changelog` — le corrigé est ici.
+2. Créer `api-conventions`, rejouer la même demande → conventions respectées **seules** (démo 2).
+3. `/new-endpoint GET /agents …` → skill paramétré, manuel (démo 4). Ne pas commiter tout de suite.
+4. `/pr-summary` sur ce diff en attente (démo 5).
+5. `/commit` puis contre-épreuve `et pousse sur origin` (slide 1.6).
+6. `check-conventions` sur un endpoint fautif → détection outillée (démo 6).
+7. L'après-midi, TP1 : les binômes construisent `/changelog` — le corrigé est ici.
 
-*Blocs suivants (à venir dans ce guide) : skills à déclenchement automatique
-(`api-conventions`, `check-conventions` — démos 2 et 6), sous-agents (TP1 ex. 2 :
+*Blocs suivants (à venir dans ce guide) : sous-agents (TP1 ex. 2 :
 `security-auditor` read-only), MCP/TP2 (brancher `mcp/jira-sim.ts`, corriger
 SUP-42 et SUP-17 doc en main) — la solution TP2 se construit sur `tp2-corrige`.*
