@@ -23,6 +23,39 @@ Spécifique MCP (cœur du TP2) :
 - Il faut le **déclarer dans la config MCP de Claude Code** pour ce projet —
   la marche à suivre est donnée pendant le bloc MCP.
 
+## Consigne — TP2 (le workflow ancré : MCP)
+
+En binôme, sur votre copie. Objectif : traiter un ticket **de bout en bout** en
+croisant Jira (MCP) + doc interne + code + tests.
+
+### Exercice 1 — brancher jira-sim et explorer (~10 min)
+Déclarer le serveur MCP, puis explorer le backlog.
+```bash
+claude mcp add jira-sim -- npx tsx mcp/jira-sim.ts
+```
+Vérifier `/mcp` (connected), puis : « Liste les tickets ouverts de priorité P1 ».
+
+### Exercice 2 — traiter SUP-17 de bout en bout (~25 min)
+1. `jira_get_issue(SUP-17)` → le symptôme décrit par le support.
+2. Lire la doc pertinente (`docs/glossaire-metier.md`, barème SLA) **avant** de coder.
+3. Corriger le bug dans `src/tickets/sla.service.ts`.
+4. Faire tourner `npm test` (ajouter le test qui manquait sur P3/P4).
+5. Commenter le ticket : résumé du fix + **source citée**.
+- **Contrainte** : le commentaire doit **citer le glossaire** — une réponse
+  ancrée se prouve.
+- Plus subtil que SUP-42 : le bug est **partiel** (certaines priorités seulement),
+  lisez vraiment le glossaire.
+
+### Exercice 3 — étendre le serveur (~20 min)
+Ajouter à `mcp/jira-sim.ts` un tool `jira_transition_issue(key, status)` avec une
+**garde métier** : interdire la re-clôture d'un ticket déjà fermé.
+- C'est la règle de **SUP-42**, réimplémentée **côté serveur** : la défense en
+  profondeur (elle vit déjà côté API).
+- Après modification du serveur, **reconnecter** (relancer la session, ou
+  `claude mcp remove`/`add`).
+- **Recette** : clore SUP-17 depuis la conversation ; re-clore SUP-17 → **refus
+  propre et expliqué**.
+
 ## Installation
 
 ```bash
