@@ -17,6 +17,40 @@ sujet : c'est le terrain sur lequel on industrialise Claude Code (skills, agents
 Aucune connaissance préalable requise : `.claude/` est **vide**, c'est vous qui
 le construisez pendant le TP — c'est le livrable.
 
+## Consigne — TP1 (skills & sous-agents)
+
+En binôme, sur votre copie. Tout a été montré ce matin. Le livrable, c'est le
+contenu de `.claude/`.
+
+### Exercice 1 — le skill `/changelog` (~20 min)
+Un skill qui génère une entrée `CHANGELOG.md` à partir des commits récents.
+- Injection dynamique : `` !`git log --oneline -15` ``.
+- `disable-model-invocation: true` (un changelog ne s'écrit jamais « tout seul »).
+- `allowed-tools` limité à git.
+- Format [Keep a Changelog](https://keepachangelog.com/fr/) (Ajouté / Modifié /
+  Corrigé), **daté du jour**.
+- **Recette** : deux commits → `/changelog` → l'entrée est correcte, datée, en
+  tête du fichier.
+
+### Exercice 2 — l'agent `security-auditor` (~25 min)
+Un sous-agent (`.claude/agents/`) qui audite `src/` : injection SQL, données
+client exposées, validation manquante.
+- **Read-only** : `tools` sans `Edit` ni `Write`.
+- `description` avec « use proactively ».
+- Restitution imposée : **Critique / À corriger / Suggestion**, avec
+  `fichier:ligne` + correctif proposé.
+- **Recette** : sur `src/tickets/tickets.service.ts`, il trouve au moins UN vrai
+  problème ; et si on lui demande de corriger, il ne **peut** pas (prouvez-le).
+- Bonus : `model: haiku` — l'audit tient-il encore la route ?
+
+### Exercice 3 — le combo (~15 min)
+Une modification de code → votre auditeur (ou `code-reviewer`) se déclenche
+**seul** → `/changelog`.
+
+> Pièges connus : YAML cassé = déclenchement auto muet (réflexe `claude --debug`) ;
+> `description` vague = ne déclenche rien (nommez fichiers, contextes, moments) ;
+> agent sans format de restitution imposé = un roman en retour.
+
 ## Installation
 
 ```bash
