@@ -1,16 +1,20 @@
 # GUIDE FORMATEUR — SupportFlow, fil rouge Journée 4
 
-> **Ce document vit sur la branche `corrige` et ne doit jamais être distribué aux stagiaires.**
+> **Ce document vit sur la branche `tp1-corrige` et ne doit jamais être distribué aux stagiaires.**
 > Le corrigé n'est pas un repo final à montrer : c'est la **séquence** des prompts
 > à taper et des `SKILL.md` à construire, bloc par bloc, en direct.
 
-## Carte des branches (un « repo » par étape du fil rouge)
+## Carte des branches (un départ + un corrigé par TP)
 
 | Branche | Contenu | Usage |
 |---|---|---|
 | `tp1-depart` | Substrat NestJS seul, `.claude/` vide | Ce que les stagiaires clonent pour **TP1** |
-| `corrige` | Substrat + skills/agents + ce guide | Poste formateur : jouer les démos du matin **et** montrer la correction |
-| `tp2-depart` | Substrat + corrigé TP1 en place + MCP jira-sim | Départ **TP2** (créé au bloc MCP) — tout le monde au même point après la pause |
+| `tp1-corrige` | Substrat + skills du matin/TP1 + **ce guide** | Poste formateur : jouer les démos du matin **et** montrer la correction TP1 |
+| `tp2-depart` | Substrat + corrigé TP1 (sans le guide) | Départ **TP2** — tout le monde au même point après la pause |
+| `tp2-corrige` | `tp2-depart` + solution TP2 (MCP câblé, bugs corrigés, guide TP2) | Corrigé **TP2** — à compléter au bloc MCP (Phase 4) |
+
+> Chaque corrigé accompagne son TP. `tp2-depart` doit être resynchronisé sur
+> `tp1-corrige` (hors guide) une fois TP1 terminé, pour que le départ TP2 = fin de TP1.
 
 Stack : **NestJS 11 + TypeORM (SQLite) + TypeScript**, tests **Jest**. Choisi pour
 un public Angular : décorateurs, injection de dépendances, modules — patterns jumeaux.
@@ -220,4 +224,4 @@ fichier, sections Ajouté/Modifié/Corrigé, sans hash ni jargon git.
 *Blocs suivants (à venir dans ce guide) : skills à déclenchement automatique
 (`api-conventions`, `check-conventions` — démos 2 et 6), sous-agents (TP1 ex. 2 :
 `security-auditor` read-only), MCP/TP2 (brancher `mcp/jira-sim.ts`, corriger
-SUP-42 et SUP-17 doc en main) — c'est là que naîtra la branche `tp2-depart`.*
+SUP-42 et SUP-17 doc en main) — la solution TP2 se construit sur `tp2-corrige`.*
