@@ -5,6 +5,24 @@ Projet fil rouge de la formation **Journée 4 — Skills, sous-agents & MCP**.
 Une petite API de gestion de tickets SAV (NestJS + SQLite). Le code n'est pas le
 sujet : c'est le terrain sur lequel on industrialise Claude Code (skills, agents, MCP).
 
+## Prérequis (avant TP2)
+
+Socle technique :
+- **Node.js ≥ 20 LTS** + **npm** (`node --version`).
+- **Claude Code** installé, en mode permission **`default`**.
+- **git**.
+- Après clonage : `npm install`, puis `npm test` doit être **vert** (9 tests).
+
+Pédagogique :
+- Avoir suivi **TP1**. Cette branche fournit déjà le **corrigé de TP1** dans
+  `.claude/` — tout le monde repart au même point, quel que soit son avancement.
+
+Spécifique MCP (cœur du TP2) :
+- Le serveur MCP « Jira simulé » se lance via `npm run mcp:jira` (utilise `tsx`,
+  installé par `npm install`).
+- Il faut le **déclarer dans la config MCP de Claude Code** pour ce projet —
+  la marche à suivre est donnée pendant le bloc MCP.
+
 ## Installation
 
 ```bash
@@ -27,7 +45,7 @@ Endpoints : `GET /health`, `GET /tickets` (paginé, `?status=`/`?priority=`/`?pa
 - `docs/` — conventions, runbook, glossaire : **la vérité métier**.
 - `test/` — couverture partielle (volontairement).
 - `mcp/jira-sim.ts` — backlog Jira simulé (SUP-1 à SUP-50), serveur MCP TypeScript.
-- `.claude/` — vide au départ. C'est vous qui le remplissez : c'est le livrable du jour.
+- `.claude/skills/` — le corrigé de TP1, déjà en place (point de départ commun du TP2).
 
 > Deux bugs bien réels dorment dans le code (`SUP-42`, `SUP-17`). Ils ne se
 > corrigent qu'avec la doc en main — c'est tout l'enjeu de la journée.
