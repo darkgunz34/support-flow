@@ -1,6 +1,6 @@
 # Conventions API — SupportFlow
 
-Toutes les routes de `app/main.py` respectent les règles suivantes. Un endpoint
+Tous les contrôleurs de `src/` respectent les règles suivantes. Un endpoint
 qui s'en écarte ne passe pas la revue.
 
 ## 1. Réponses enveloppées
@@ -34,14 +34,18 @@ Les erreurs suivent :
 ## 4. Documentation des routes
 
 Chaque route porte :
-- un `summary=` explicite (visible dans `/docs`) ;
-- un `response_model` quand la forme de sortie est stable ;
-- un `status_code` explicite quand il diffère de 200 (ex. `201` à la création).
+- un commentaire de résumé explicite au-dessus du handler ;
+- un type de retour `Envelope<...>` explicite (la forme de sortie est stable) ;
+- un `@HttpCode(...)` explicite quand le code diffère de 200 (ex. `201` à la création).
+
+La logique métier vit dans un **service** injecté (`*.service.ts`), jamais dans
+le contrôleur : le contrôleur ne fait que router, valider l'entrée et envelopper.
 
 ## 5. Tests
 
-Toute nouvelle route est accompagnée d'au moins un test dans `tests/`, couvrant
-le cas nominal **et** au moins un cas d'erreur.
+Toute nouvelle route (ou méthode de service) est accompagnée d'au moins un test
+dans `test/` (`*.spec.ts`, Jest), couvrant le cas nominal **et** au moins un cas
+d'erreur.
 
 ## 6. Nommage
 

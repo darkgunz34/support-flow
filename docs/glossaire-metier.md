@@ -28,7 +28,7 @@ clôture du ticket :
 - Un client **premium** bénéficie d'un délai réduit de **moitié** (P1 premium = 2 h).
 - Un ticket est **en dépassement** (`breached`) quand le temps écoulé dépasse le
   délai cible de sa priorité.
-- Le calcul vit dans `app/services/sla.py`.
+- Le calcul vit dans `src/tickets/sla.service.ts`.
 
 > **Attention (SUP-17)** : le barème ci-dessus s'applique aux **quatre** priorités.
 > Un calcul qui ne distingue que P1/P2 et applique un délai par défaut à P3/P4

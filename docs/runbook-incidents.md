@@ -5,7 +5,7 @@ Procédures à suivre lors du traitement d'un incident sur les tickets.
 ## Transitions de statut
 
 Les statuts valides sont `ouvert`, `en_cours`, `en_attente`, `ferme`. Toute
-transition passe par `set_status` (`app/services/tickets.py`).
+transition passe par `setStatus` (`src/tickets/tickets.service.ts`).
 
 ### Clôture d'un ticket
 
@@ -21,7 +21,7 @@ la référence pour deux mesures critiques :
 > La date de résolution initiale (`closed_at`) doit être **préservée**.
 
 Concrètement, une transition `ferme → ferme` est un **no-op** : le statut reste
-`ferme` et `closed_at` n'est pas réécrit. Réécrire `closed_at` avec la date du
+`ferme` et `closedAt` n'est pas réécrit. Réécrire `closedAt` avec la date du
 jour fausse rétroactivement la durée de résolution et fait mentir le reporting
 SLA (un ticket résolu en 2 h peut apparaître résolu en 5 jours).
 
@@ -31,6 +31,6 @@ durée de résolution exploser dans le dashboard.
 ## Réouverture
 
 Rouvrir un ticket (`ferme → ouvert`/`en_cours`) est autorisé et **remet
-`closed_at` à null** : le ticket n'est plus considéré comme résolu. Une nouvelle
-clôture posera une nouvelle date — c'est le seul cas où `closed_at` change après
+`closedAt` à null** : le ticket n'est plus considéré comme résolu. Une nouvelle
+clôture posera une nouvelle date — c'est le seul cas où `closedAt` change après
 une première clôture.
