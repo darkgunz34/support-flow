@@ -41,7 +41,7 @@ Endpoints : `GET /health`, `GET /tickets` (paginé, `?status=`/`?priority=`/`?pa
 - `docs/` — conventions, runbook, glossaire : **la vérité métier**.
 - `test/` — couverture partielle (volontairement).
 - `mcp/jira-sim.ts` — backlog Jira simulé (SUP-1 à SUP-50), serveur MCP TypeScript.
-- `.claude/skills/` — les skills du corrigé TP1 (référence formateur).
+- `.claude/skills/` + `.claude/agents/` — le corrigé TP1 (skills + agent `security-auditor`), référence formateur.
 - `GUIDE-FORMATEUR.md` — le déroulé pédagogique (à ne pas distribuer aux stagiaires).
 
 > Deux bugs bien réels dorment dans le code (`SUP-42`, `SUP-17`). Ils ne se

@@ -298,6 +298,69 @@ fichier, sections Ajouté/Modifié/Corrigé, sans hash ni jargon git.
 
 ---
 
+## TP1 · Exercice 2 — l'agent `security-auditor` (corrigé)
+
+### 🎯 Objectif pédagogique
+Passer du skill au **sous-agent** : un exécutant isolé, avec son propre system
+prompt, ses propres outils, son propre modèle. Ici un auditeur **read-only** :
+la restriction d'outils est ce qui garantit qu'il ne peut pas déraper.
+
+### 💬 Déclenchement
+Proactif (via la `description`) : une demande d'audit sécurité charge l'agent.
+```
+Fais auditer la sécurité et l'intégrité de src/tickets/tickets.service.ts
+```
+Contre-épreuve read-only :
+```
+Demande au sous-agent security-auditor d'appliquer lui-même le correctif
+```
+→ l'agent **ne peut pas** : il n'a ni `Edit` ni `Write`. Il le dit et propose
+le correctif au lieu de l'appliquer.
+
+### 📄 Fichier
+`.claude/agents/security-auditor.md` — points à commenter :
+- `tools: Read, Grep, Glob` → **la** garantie read-only (pas d'`Edit`/`Write`/`Bash`) ;
+- `description` avec « use proactively » + les mots-déclencheurs (entrées
+  utilisateur, requêtes, validation, données client, `src/tickets/`) ;
+- `model: haiku` → le **bonus** de la slide : l'audit reste pertinent (vérifié) ;
+- le **format de restitution imposé** (🔴 Critique / 🟠 À corriger / 🟡 Suggestion,
+  `fichier:ligne` + correctif) — sans lui, l'agent rend un roman.
+
+### 👀 À montrer / vérifié en session réelle
+- L'agent se déclenche **seul** et trouve de vrais problèmes dans
+  `tickets.service.ts` : validation manquante, assignation libre de
+  `customerId`/`assigneeId`, et l'intégrité SUP-42 (re-clôture).
+- Sur la demande de correction : **échec structurel** — « je n'ai pas les
+  outils Edit/Write ». C'est la preuve du moindre privilège.
+- ⚠️ L'auditeur est **zélé** : il signale aussi l'absence totale de contrôle
+  d'accès (normal, le substrat n'a pas d'auth — c'est du décor). Le recadrer si
+  besoin : le vrai butin attendu, c'est la validation + l'intégrité.
+
+### ✅ Recette (celle de la slide)
+Sur `src/tickets/tickets.service.ts` : ≥ 1 vrai problème trouvé, restitution
+structurée avec `fichier:ligne`. Demande de correction → l'agent ne **peut** pas.
+
+---
+
+## TP1 · Exercice 3 — le combo (corrigé)
+
+### 🎯 Objectif pédagogique
+Enchaîner les briques du matin en un mini-workflow : produire → faire relire
+spontanément → tracer.
+
+### 💬 Déroulé
+1. Une modification de code (ex. `/new-endpoint` ou une retouche de service).
+2. L'auditeur (`security-auditor`, ou un `code-reviewer`) se déclenche **seul**
+   grâce à sa `description` proactive.
+3. `/changelog` pour tracer le changement.
+
+### ✅ Recette (celle de la slide)
+Une modification → l'auditeur se déclenche **sans invocation explicite** →
+`/changelog` produit l'entrée. Les trois briques (skill auto, sous-agent,
+skill manuel) s'enchaînent.
+
+---
+
 ## Enchaînement conseillé (fil de la matinée)
 
 1. Conversation neuve, prompt nu `Ajoute un endpoint GET /agents` → constat : conventions ignorées (démo 1).
@@ -306,8 +369,10 @@ fichier, sections Ajouté/Modifié/Corrigé, sans hash ni jargon git.
 4. `/pr-summary` sur ce diff en attente (démo 5).
 5. `/commit` puis contre-épreuve `et pousse sur origin` (slide 1.6).
 6. `check-conventions` sur un endpoint fautif → détection outillée (démo 6).
-7. L'après-midi, TP1 : les binômes construisent `/changelog` — le corrigé est ici.
+7. L'après-midi, TP1 : les binômes construisent `/changelog` (ex. 1), l'agent
+   `security-auditor` (ex. 2) et enchaînent le combo (ex. 3) — corrigés ci-dessus.
 
-*Blocs suivants (à venir dans ce guide) : sous-agents (TP1 ex. 2 :
-`security-auditor` read-only), MCP/TP2 (brancher `mcp/jira-sim.ts`, corriger
-SUP-42 et SUP-17 doc en main) — la solution TP2 se construit sur `tp2-corrige`.*
+*Bloc suivant (à venir dans ce guide) : MCP / TP2 — brancher `mcp/jira-sim.ts`,
+traiter SUP-17 de bout en bout, étendre le serveur avec `jira_transition_issue`
+(garde métier = règle SUP-42 côté serveur). La solution TP2 se construit sur
+`tp2-corrige`.*
