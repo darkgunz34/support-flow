@@ -1,48 +1,39 @@
 # SupportFlow
 
-Projet fil rouge de la formation **Journée 4 — Skills, sous-agents & MCP**.
+Projet fil rouge de la formation **Journée 4 — Skills, sous-agents, MCP & Sécurité**.
 
 Une petite API de gestion de tickets SAV (NestJS + SQLite). Le code n'est pas le
-sujet : c'est le terrain sur lequel on industrialise Claude Code (skills, agents, MCP).
+sujet : c'est le terrain sur lequel on industrialise Claude Code.
 
-## Prérequis (formateur — corrigé TP1)
+## Prérequis
+- **Node.js ≥ 20 LTS** + **npm** (`node --version`)
+- **Claude Code** installé, en mode permission **`default`** (pas `bypassPermissions`)
+- **git**
+- Après clonage : `npm install`, puis `npm test` (vert)
 
-Socle technique :
-- **Node.js ≥ 20 LTS** + **npm** (`node --version`).
-- **Claude Code** installé, en mode permission **`default`** — surtout PAS
-  `bypassPermissions` : sinon les démos de permissions ne démontrent rien.
-- **git**.
-- Après clonage : `npm install`, puis `npm test` doit être **vert** (9 tests).
+## Consigne — créer votre premier sous-agent
+Créez un sous-agent **read-only** utile (auditeur sécurité, relecteur d'architecture,
+vérification RGPD…).
+- `tools` **bornés** (pas d'`Edit` / `Write` s'il ne doit rien modifier)
+- une `description` qui **délègue** (« use proactively », QUOI + QUAND)
+- un **format de restitution** imposé
 
-Spécifique à cette branche :
-- Les skills sont **déjà en place** dans `.claude/skills/` (référence) — ne pas
-  les reconstruire. Le déroulé pas-à-pas des démos et du corrigé TP1 est dans
-  `GUIDE-FORMATEUR.md`.
-
-## Installation
-
-```bash
-npm install
-```
+Preuve : il se déclenche seul sur une vraie demande, et il ne peut pas sortir de son périmètre.
 
 ## Lancer
-
 ```bash
+npm install
 npm run start:dev      # API sur http://127.0.0.1:3000
-npm test               # la suite de tests (verte)
+npm test
 ```
 
-Endpoints : `GET /health`, `GET /tickets` (paginé, `?status=`/`?priority=`/`?page=`/`?size=`),
-`GET /tickets/:id`, `POST /tickets`, `PATCH /tickets/:id/status`, `GET /tickets/:id/sla`.
-
 ## Ce qu'il y a dedans
+- `src/` — l'API (NestJS) et sa logique métier
+- `docs/` — conventions, runbook, glossaire : **la vérité métier**
+- `test/` — couverture partielle (volontaire)
+- `mcp/jira-sim.ts` — backlog Jira simulé (serveur MCP TypeScript)
+- `.claude/skills/` — les skills du bloc précédent (déjà en place)
+- `.claude/agents/` — **vide** : c'est vous qui créez l'agent (le livrable).
 
-- `src/` — l'API (NestJS) et sa logique métier (services).
-- `docs/` — conventions, runbook, glossaire : **la vérité métier**.
-- `test/` — couverture partielle (volontairement).
-- `mcp/jira-sim.ts` — backlog Jira simulé (SUP-1 à SUP-50), serveur MCP TypeScript.
-- `.claude/skills/` + `.claude/agents/` — le corrigé TP1 (skills + agent `security-auditor`), référence formateur.
-- `GUIDE-FORMATEUR.md` — le déroulé pédagogique (à ne pas distribuer aux stagiaires).
-
-> Deux bugs bien réels dorment dans le code (`SUP-42`, `SUP-17`). Ils ne se
-> corrigent qu'avec la doc en main — c'est tout l'enjeu de la journée.
+> Deux bugs volontaires dorment dans le code (`SUP-42`, `SUP-17`). Ils ne se
+> corrigent qu'avec la doc en main.
