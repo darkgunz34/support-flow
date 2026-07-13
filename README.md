@@ -5,6 +5,18 @@ Projet fil rouge de la formation **Journée 4 — Skills, sous-agents & MCP**.
 Une petite API de gestion de tickets SAV (NestJS + SQLite). Le code n'est pas le
 sujet : c'est le terrain sur lequel on industrialise Claude Code (skills, agents, MCP).
 
+## Prérequis (avant TP1)
+
+- **Node.js ≥ 20 LTS** + **npm** (vérifier : `node --version`).
+- **Claude Code** installé, en mode permission **`default`** (pas
+  `bypassPermissions` : le TP joue sur les permissions, elles doivent s'appliquer).
+- **git**.
+- Après clonage : `npm install`, puis `npm test` doit être **vert** (9 tests)
+  avant de commencer.
+
+Aucune connaissance préalable requise : `.claude/` est **vide**, c'est vous qui
+le construisez pendant le TP — c'est le livrable.
+
 ## Installation
 
 ```bash
